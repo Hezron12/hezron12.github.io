@@ -9,6 +9,7 @@
       const partes = s.querySelectorAll('h2, h3, p, li, .botao, .carta-moldura, details, .inclui, .prazo__opcao');
       let i = 0;
       partes.forEach((p) => {
+      if (p.closest('.tiragem__resultado')) return; // a carta do dia tem a própria entrada
         if (p.closest('.inclui') && p !== p.closest('.inclui')) return; // o bloco entra inteiro
         if (p.closest('.prazo__opcao') && p !== p.closest('.prazo__opcao')) return;
         if (p.closest('li') && p !== p.closest('li')) return;

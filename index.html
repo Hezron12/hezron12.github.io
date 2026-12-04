@@ -62,6 +62,27 @@
     </div>
   </section>
 
+  <section class="faixa tiragem" id="carta-do-dia" aria-labelledby="t-tiragem" hidden>
+    <h2 id="t-tiragem"><svg class="estrela" aria-hidden="true" focusable="false"><use href="#estrela"/></svg> Qual é a energia do seu dia?</h2>
+    <div class="tiragem__escolha">
+      <p class="tiragem__intro">Respire, pense no seu dia e toque na carta que mais te chamar.</p>
+      <div class="tiragem__mesa" role="group" aria-label="Dez cartas viradas para baixo"></div>
+      <button type="button" class="tiragem__botao tiragem__embaralhar">Embaralhar de novo</button>
+    </div>
+    <div class="tiragem__resultado" tabindex="-1" aria-live="polite" hidden>
+      <div class="tiragem__palco">
+        <div class="tiragem__giro">
+          <div class="tiragem__verso" aria-hidden="true"></div>
+          <img class="tiragem__frente" width="520" height="897" alt="">
+        </div>
+      </div>
+      <h3 class="tiragem__nome"></h3>
+      <p class="tiragem__mensagem"></p>
+      <p class="tiragem__nota">A carta mostra a energia do dia, e a escolha continua sendo sua. Volte amanhã para tirar outra.</p>
+      <a class="botao" href="https://wa.me/5533999140973?text=Oi%2C%20Samara!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20fazer%20uma%20leitura.%20Quero%20te%20contar%20minha%20situa%C3%A7%C3%A3o%20e%20organizar%20minhas%20perguntas."><svg class="icone-wa" aria-hidden="true" focusable="false"><use href="#whatsapp"/></svg><span>Quero aprofundar com a Samara</span></a>
+    </div>
+  </section>
+
   <section class="sec conta" aria-labelledby="t-conta">
     <div class="conta__texto">
       <h2 id="t-conta"><svg class="estrela" aria-hidden="true" focusable="false"><use href="#estrela"/></svg> Não sabe o que perguntar?</h2>
@@ -316,5 +337,7 @@
 
 <a class="cta-fixo botao" href="https://wa.me/5533999140973?text=Oi%2C%20Samara!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20fazer%20uma%20leitura.%20Quero%20te%20contar%20minha%20situa%C3%A7%C3%A3o%20e%20organizar%20minhas%20perguntas."><svg class="icone-wa" aria-hidden="true" focusable="false"><use href="#whatsapp"/></svg><span>Quero minha leitura</span></a>
 <script src="script.js" defer></script>
+<script src="cartas-dia.js" defer></script>
+<script src="tiragem.js" defer></script>
 </body>
 </html>

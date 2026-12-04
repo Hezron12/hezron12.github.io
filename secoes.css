@@ -238,3 +238,37 @@ main .botao { display: flex; margin-left: auto; margin-right: auto; justify-self
 .fb img { display: block; width: 100%; height: auto; border-radius: 4cqw; filter: drop-shadow(0 6px 14px rgba(90, 26, 43, .28)); }
 .mais-feedbacks__lista { display: flex; flex-direction: column; }
 .mais-feedbacks__lista .fb:first-child { margin-top: 28px; }
+
+/* ---------- Tiragem do dia (dezembro/2026): 10 cartas viradas, a visitante escolhe uma ---------- */
+.tiragem[hidden], .tiragem [hidden] { display: none; }
+.tiragem { text-align: center; padding: 56px 6cqw; scroll-margin-top: 16px; }
+.tiragem__intro { margin: 20px auto 0; max-width: 28ch; font-size: 18px; }
+.tiragem__mesa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3.4cqw 2.6cqw; margin-top: 28px; }
+/* o verso é o do baralho da Samara, o mesmo que aparece atrás das fotos */
+.tiragem__carta, .tiragem__verso { background: url("fotos/fundo/verso-carta.webp") center / cover no-repeat var(--forma); }
+.tiragem__carta {
+  aspect-ratio: 554 / 900; width: 100%; padding: 0; border: 0; border-radius: 1.6cqw; cursor: pointer;
+  transform: rotate(var(--giro, -1.5deg)); transition: transform .22s cubic-bezier(.2,.7,.2,1);
+  animation: distribui .5s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 45ms) backwards;
+}
+.tiragem__carta:nth-child(even) { --giro: 1.5deg; }
+.tiragem__carta:hover, .tiragem__carta:focus-visible { transform: translateY(-7px) rotate(0deg); }
+.tiragem__carta:active { transform: translateY(-2px) scale(.97); }
+.tiragem__carta:focus-visible, .tiragem__botao:focus-visible { outline-color: var(--faixa-titulo); }
+.tiragem__resultado:focus { outline: none; }
+.tiragem__resultado { scroll-margin-top: 4px; }
+@keyframes distribui { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+.tiragem__botao {
+  margin-top: 26px; min-height: 48px; padding: 10px 22px; cursor: pointer;
+  background: var(--faixa-titulo); color: var(--tinta); border: 0; border-radius: var(--raio);
+  font: 700 16px/1.2 var(--fonte-texto);
+}
+.tiragem__botao:active { transform: translateY(2px); }
+.tiragem__palco { width: min(60cqw, 270px); margin: 30px auto 0; perspective: 1100px; }
+.tiragem__giro { position: relative; aspect-ratio: 520 / 897; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+.tiragem__giro.virada { transform: rotateY(180deg); }
+.tiragem__verso, .tiragem__frente { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3cqw; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tiragem__frente { object-fit: cover; transform: rotateY(180deg); }
+.tiragem .tiragem__nome { margin-top: 24px; color: var(--faixa-titulo); font-size: 24px; }
+.tiragem .tiragem__mensagem { margin: 14px auto 0; max-width: 32ch; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+.tiragem .tiragem__nota { margin: 20px auto 0; max-width: 36ch; font-size: 16px; }
